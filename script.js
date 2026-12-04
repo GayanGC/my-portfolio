@@ -301,18 +301,42 @@ references.forEach((r, i) => {
 
 // ============ SCROLL ANIMATIONS ============
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      entry.target.querySelectorAll(".skill-bar-fill").forEach((bar) => {
-        setTimeout(() => { bar.style.width = bar.dataset.level + "%"; }, 400);
-      });
-      observer.unobserve(entry.target);
-    }
+const revealTargets = [...document.querySelectorAll(
+  ".anim-reveal, .anim-slide-right, .anim-slide-left, .anim-scale"
+)];
+
+function revealElement(element) {
+  element.classList.add("visible");
+  element.querySelectorAll(".skill-bar-fill").forEach((bar) => {
+    setTimeout(() => { bar.style.width = bar.dataset.level + "%"; }, 400);
   });
-}, { threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
-document.querySelectorAll(".anim-reveal, .anim-slide-right, .anim-slide-left, .anim-scale").forEach((el) => observer.observe(el));
+}
+
+let observer = null;
+if ("IntersectionObserver" in window) {
+  try {
+    observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          revealElement(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.01, rootMargin: "0px 0px 80px 0px" });
+  } catch (error) {
+    observer = null;
+  }
+}
+
+revealTargets.forEach((element) => {
+  const bounds = element.getBoundingClientRect();
+  const isInViewport = bounds.top < window.innerHeight && bounds.bottom > 0;
+  if (!observer || isInViewport) revealElement(element);
+  else observer.observe(element);
+});
+
+// Visible-by-default CSS is the primary safeguard; this releases any pending reveals too.
+setTimeout(() => revealTargets.forEach(revealElement), 1800);
 
 // ============ NAVBAR SCROLL & PROGRESS ============
 window.addEventListener("scroll", () => {

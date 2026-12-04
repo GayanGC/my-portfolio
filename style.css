@@ -103,7 +103,11 @@ footer a { color:var(--muted)!important; }
 .scrollbar-thin::-webkit-scrollbar-thumb { background:#3F3F46; }
 .scrollbar-thin::-webkit-scrollbar-thumb:hover { background:var(--accent); }
 .form-success { color:var(--accent)!important; }
-.anim-reveal, .anim-slide-right, .anim-slide-left, .anim-scale { opacity:0; }
+.anim-reveal, .anim-slide-right, .anim-slide-left, .anim-scale { opacity:1; }
+.anim-reveal.visible { animation:reveal-up .65s cubic-bezier(.16,1,.3,1) both; }
+.anim-slide-right.visible { animation:slide-right .65s cubic-bezier(.16,1,.3,1) both; }
+.anim-slide-left.visible { animation:slide-left .65s cubic-bezier(.16,1,.3,1) both; }
+.anim-scale.visible { animation:scale-in .55s cubic-bezier(.16,1,.3,1) both; }
 @keyframes reveal-up { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
 @keyframes slide-right { from{opacity:0;transform:translateX(-18px)} to{opacity:1;transform:translateX(0)} }
 @keyframes slide-left { from{opacity:0;transform:translateX(18px)} to{opacity:1;transform:translateX(0)} }
