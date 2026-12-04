@@ -125,16 +125,11 @@ skills.forEach((s, i) => {
   card.className = "skill-card anim-scale";
   card.style.animationDelay = `${i * 0.1}s`;
   card.innerHTML = `
-    <div class="skill-icon bg-gradient-to-br ${s.color}"><span>${s.icon}</span></div>
+    <div class="skill-icon"><span>${s.icon}</span></div>
     <h3 class="text-lg font-semibold mb-2 font-['Space_Grotesk']">${s.title}</h3>
     <p class="text-gray-500 text-sm leading-relaxed">${s.desc}</p>
     <div class="skill-bar-track"><div class="skill-bar-fill" data-level="${s.level}"></div></div>
   `;
-  card.addEventListener("mousemove", (e) => {
-    const r = card.getBoundingClientRect();
-    card.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
-    card.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
-  });
   skillsGrid.appendChild(card);
 });
 
@@ -162,30 +157,29 @@ function renderProjects(filter = "all") {
     card.className = `project-card anim-scale visible flex flex-col ${p.featured ? "featured-project" : ""}`;
     card.style.animationDelay = `${i * 0.1}s`;
     
-    const techHtml = p.tech.map(t => `<span class="px-2.5 py-1 text-[11px] rounded-full bg-white/10 text-gray-200 font-medium border border-white/10 backdrop-blur-sm">${t}</span>`).join("");
-    const featuredBadge = p.featured ? `<span class="absolute top-4 right-4 z-20 px-3 py-1 text-[10px] tracking-widest uppercase rounded-full bg-gradient-to-r from-purple-600 to-pink-600 font-semibold shadow-lg shadow-purple-500/20">⭐ Featured</span>` : "";
+    const techHtml = p.tech.map(t => `<span class="tech-tag">${t}</span>`).join("");
+    const featuredBadge = p.featured ? `<span class="featured-badge">Featured</span>` : "";
     const linkUrl = getProjectLink(p);
     const linkIcon = getProjectIcon(p);
     const linkLabel = p.linkLabel || "View on GitHub";
 
-    const taglineHtml = p.tagline ? `<p class="text-purple-300 text-xs font-semibold mt-1 mb-2 leading-relaxed tracking-wide">${p.tagline}</p>` : "";
+    const taglineHtml = p.tagline ? `<p class="project-tagline">${p.tagline}</p>` : "";
 
     card.innerHTML = `
       ${featuredBadge}
       <div class="overflow-hidden relative group h-52 bg-white/[0.02]">
         <img src="${p.img}" alt="${p.title}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
-        <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-transparent to-transparent opacity-80"></div>
       </div>
       <div class="p-6 flex flex-col justify-between flex-1">
         <div>
-          <span class="text-purple-400 text-xs tracking-widest uppercase font-bold">${p.category}</span>
+          <span class="project-category">${p.category}</span>
           <h3 class="text-xl font-bold font-['Space_Grotesk'] mt-1 text-white">${p.title}</h3>
           ${taglineHtml}
           <p class="text-gray-400 text-xs mt-2 mb-4 leading-relaxed">${p.desc}</p>
         </div>
         <div class="mt-4 pt-4 border-t border-white/5">
           <div class="flex flex-wrap gap-1.5 mb-4">${techHtml}</div>
-          <a href="${linkUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-lg bg-gradient-to-r from-purple-600/30 to-pink-600/30 border border-purple-500/40 text-purple-200 hover:from-purple-600 hover:to-pink-600 hover:text-white transition-all shadow-sm hover:shadow-purple-500/25">
+          <a href="${linkUrl}" target="_blank" rel="noopener noreferrer" class="project-link inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-lg transition-all">
             ${linkIcon}
             ${linkLabel}
           </a>
@@ -202,10 +196,10 @@ renderProjects();
 document.querySelectorAll(".filter-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".filter-btn").forEach(b => {
-      b.classList.remove("active", "border-purple-500/50", "bg-purple-500/10");
+      b.classList.remove("active");
       b.setAttribute("aria-pressed", "false");
     });
-    btn.classList.add("active", "border-purple-500/50", "bg-purple-500/10");
+    btn.classList.add("active");
     btn.setAttribute("aria-pressed", "true");
     renderProjects(btn.dataset.filter);
   });
@@ -282,7 +276,7 @@ references.forEach((r, i) => {
   card.innerHTML = `
     <div>
       <div class="flex items-center gap-4 mb-6">
-        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center border border-purple-500/30 text-purple-400 font-['Space_Grotesk'] font-bold text-lg flex-shrink-0">
+        <div class="w-12 h-12 rounded-full flex items-center justify-center border border-purple-500/30 text-purple-400 font-['Space_Grotesk'] font-bold text-lg flex-shrink-0">
           ${initial}
         </div>
         <div>
@@ -357,16 +351,3 @@ document.querySelectorAll(".mobile-link").forEach((link) => {
     spans[2].style.width = "16px";
   });
 });
-
-// ============ CURSOR GLOW ============
-// Only enable cursor glow on non-touch devices
-const cursorGlow = document.getElementById("cursor-glow");
-if (window.matchMedia("(pointer: fine)").matches) {
-  document.addEventListener("mousemove", (e) => {
-    cursorGlow.style.left = e.clientX - 250 + "px";
-    cursorGlow.style.top = e.clientY - 250 + "px";
-  });
-} else {
-  // Hide cursor glow on touch/mobile devices
-  cursorGlow.style.display = "none";
-}
