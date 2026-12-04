@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#09090B"/>
+  <path d="M0 110.5h1200M0 564.5h1200M100.5 0v675M1099.5 0v675" stroke="#18181B"/>
+  <rect x="191" y="119" width="818" height="438" rx="12" fill="#111113" stroke="#27272A" stroke-width="2"/>
+  <path d="M191 173h818" stroke="#27272A" stroke-width="2"/>
+  <circle cx="222" cy="146" r="6" fill="#10B981"/><circle cx="244" cy="146" r="6" fill="#3F3F46"/><circle cx="266" cy="146" r="6" fill="#3F3F46"/>
+  <rect x="222" y="201" width="168" height="324" rx="6" fill="#09090B" stroke="#27272A"/>
+  <rect x="246" y="225" width="76" height="12" rx="3" fill="#10B981"/>
+  <rect x="246" y="264" width="115" height="8" rx="4" fill="#3F3F46"/><rect x="246" y="291" width="94" height="8" rx="4" fill="#27272A"/><rect x="246" y="318" width="108" height="8" rx="4" fill="#27272A"/><rect x="246" y="345" width="82" height="8" rx="4" fill="#27272A"/>
+  <rect x="418" y="201" width="564" height="112" rx="6" fill="#09090B" stroke="#27272A"/>
+  <text x="446" y="243" fill="#A1A1AA" font-family="monospace" font-size="16" letter-spacing="3">INSTITUTE OVERVIEW</text>
+  <text x="446" y="286" fill="#FAFAFA" font-family="Arial,sans-serif" font-size="34" font-weight="700">NexLMS</text>
+  <rect x="418" y="335" width="268" height="190" rx="6" fill="#09090B" stroke="#27272A"/>
+  <rect x="705" y="335" width="277" height="190" rx="6" fill="#09090B" stroke="#27272A"/>
+  <text x="443" y="372" fill="#A1A1AA" font-family="monospace" font-size="13" letter-spacing="2">ATTENDANCE ACTIVITY</text>
+  <path d="M447 487 489 459l39 11 49-54 46 18 37-42" stroke="#10B981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M447 493h214" stroke="#27272A" stroke-width="2"/>
+  <text x="731" y="372" fill="#A1A1AA" font-family="monospace" font-size="13" letter-spacing="2">RECENT STUDENTS</text>
+  <circle cx="747" cy="414" r="12" fill="#18181B" stroke="#52525B"/><rect x="771" y="408" width="130" height="7" rx="3.5" fill="#52525B"/><rect x="771" y="422" width="90" height="5" rx="2.5" fill="#27272A"/>
+  <circle cx="747" cy="457" r="12" fill="#18181B" stroke="#52525B"/><rect x="771" y="451" width="152" height="7" rx="3.5" fill="#52525B"/><rect x="771" y="465" width="104" height="5" rx="2.5" fill="#27272A"/>
+  <circle cx="747" cy="500" r="12" fill="#18181B" stroke="#52525B"/><rect x="771" y="494" width="120" height="7" rx="3.5" fill="#52525B"/>
+</svg>

@@ -1,14 +1,27 @@
 // ============ DATA ============
 const skills = [
-  { icon: "⚛️", title: "MERN Stack", desc: "MongoDB, Express.js, React, Node.js — full-stack development for scalable web applications.", level: 90, color: "from-cyan-600/20 to-cyan-600/5" },
-  { icon: "☕", title: "Java & PHP", desc: "Backend development with Java and PHP including RESTful APIs, MySQL integration, and OOP patterns.", level: 85, color: "from-orange-600/20 to-orange-600/5" },
-  { icon: "📊", title: "System Analysis & Design", desc: "UML modeling, business process analysis, requirement engineering, and Agile/Scrum with Jira.", level: 92, color: "from-purple-600/20 to-purple-600/5" },
-  { icon: "🔒", title: "Security & Auth", desc: "Multi-Factor Authentication (MFA), secure payment gateways, password hashing, and role-based access.", level: 88, color: "from-pink-600/20 to-pink-600/5" },
-  { icon: "🛠️", title: "Tools & DevOps", desc: "Git/GitHub, Postman, Firebase, Linux (Ubuntu/WSL), and collaborative development workflows.", level: 85, color: "from-emerald-600/20 to-emerald-600/5" },
-  { icon: "📱", title: "Mobile & Cross-Platform", desc: "React Native (Expo) for cross-platform mobile apps with shared Firebase backend integration.", level: 80, color: "from-amber-600/20 to-amber-600/5" },
+  { icon: "stack", title: "MERN Stack", desc: "MongoDB, Express.js, React, Node.js — full-stack development for scalable web applications.", level: 90, color: "from-cyan-600/20 to-cyan-600/5" },
+  { icon: "code", title: "Java & PHP", desc: "Backend development with Java and PHP including RESTful APIs, MySQL integration, and OOP patterns.", level: 85, color: "from-orange-600/20 to-orange-600/5" },
+  { icon: "flow", title: "System Analysis & Design", desc: "UML modeling, business process analysis, requirement engineering, and Agile/Scrum with Jira.", level: 92, color: "from-purple-600/20 to-purple-600/5" },
+  { icon: "shield", title: "Security & Auth", desc: "Multi-Factor Authentication (MFA), secure payment gateways, password hashing, and role-based access.", level: 88, color: "from-pink-600/20 to-pink-600/5" },
+  { icon: "tools", title: "Tools & DevOps", desc: "Git/GitHub, Postman, Firebase, Linux (Ubuntu/WSL), and collaborative development workflows.", level: 85, color: "from-emerald-600/20 to-emerald-600/5" },
+  { icon: "mobile", title: "Mobile & Cross-Platform", desc: "React Native (Expo) for cross-platform mobile apps with shared Firebase backend integration.", level: 80, color: "from-amber-600/20 to-amber-600/5" },
 ];
 
 const projects = [
+  {
+    id: "nexlms",
+    img: "assets/images/project-nexlms.svg",
+    title: "NexLMS — Multi-Tenant Institute Management SaaS",
+    category: "Next.js / Full-Stack SaaS",
+    featured: true,
+    tag: "nextjs",
+    desc: "Multi-tenant tuition & institute management platform featuring barcode gate attendance, SMS alerts, anti-piracy video DRM, and bulk exam report cards.",
+    tech: ["Next.js", "TypeScript", "Prisma", "MongoDB"],
+    link: "https://github.com/GayanGC/NEXLMS",
+    linkType: "github",
+    linkLabel: "View on GitHub"
+  },
   {
     id: "gatepass",
     img: "assets/images/project-gatepass.png",
@@ -91,7 +104,7 @@ const education = [
   // ---- Degrees & Diplomas ----
   { icon: "🎓", title: "BSc (Hons) in IT — Specializing in ISE", place: "Sri Lanka Institute of Information Technology (SLIIT)", status: "Reading — 3rd Year", color: "purple" },
   { icon: "📜", title: "Certified Level 01 — AAT Sri Lanka", place: "Association of Accounting Technicians", status: "Completed", color: "pink" },
-  { icon: "🧐", title: "Diploma in Psychology & Counselling", place: "IMBS Campus", status: "Reading", color: "cyan" },
+  { icon: "🧐", title: "Diploma in Psychology & Counselling", place: "IMBS Campus", status: "Completed", color: "cyan" },
   // ---- Certifications (with images) ----
   { icon: "📊", title: "Unlock the Power of Data with Power BI", place: "Microsoft (via Coursera)", status: "Issued: Jul 2026", color: "blue",  img: "assets/images/cert-powerbi.png",          link: "https://coursera.org/verify/AQ7A0UOCWDL9" },
   { icon: "🤖", title: "AI/ML Engineer — Stage 1",               place: "Centre for Open & Distance Education (CODE), SLIIT", status: "Issued: Jun 2026", color: "purple", img: "assets/images/cert-aiml.png",            link: "https://code.sliit.org/certificates/oxphywpinj" },
@@ -120,12 +133,20 @@ const references = [
 
 // ============ RENDER SKILLS ============
 const skillsGrid = document.getElementById("skills-grid");
+const SKILL_ICONS = {
+  stack: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>',
+  code: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>',
+  flow: '<rect x="3.5" y="3.5" width="6" height="5" rx="1"/><rect x="14.5" y="15.5" width="6" height="5" rx="1"/><path d="M6.5 8.5v3a3 3 0 0 0 3 3h5a3 3 0 0 1 3 3M17.5 15.5v-3a3 3 0 0 0-3-3h-5a3 3 0 0 1-3-3"/>',
+  shield: '<path d="M12 3 19 6v5c0 4.5-2.8 7.8-7 10-4.2-2.2-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/>',
+  tools: '<path d="M14.5 6.5a5 5 0 0 0-6.8 6.8L3.5 17.5a2.1 2.1 0 0 0 3 3l4.2-4.2a5 5 0 0 0 6.8-6.8L14 13l-3-3 3.5-3.5Z"/><path d="m16 16 4.5 4.5"/>',
+  mobile: '<rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M10 5.5h4M11 18.5h2"/>'
+};
 skills.forEach((s, i) => {
   const card = document.createElement("div");
   card.className = "skill-card anim-scale";
   card.style.animationDelay = `${i * 0.1}s`;
   card.innerHTML = `
-    <div class="skill-icon"><span>${s.icon}</span></div>
+    <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">${SKILL_ICONS[s.icon]}</svg></div>
     <h3 class="text-lg font-semibold mb-2 font-['Space_Grotesk']">${s.title}</h3>
     <p class="text-gray-500 text-sm leading-relaxed">${s.desc}</p>
     <div class="skill-bar-track"><div class="skill-bar-fill" data-level="${s.level}"></div></div>
@@ -167,10 +188,10 @@ function renderProjects(filter = "all") {
 
     card.innerHTML = `
       ${featuredBadge}
-      <div class="overflow-hidden relative group h-52 bg-white/[0.02]">
+      <div class="project-thumbnail overflow-hidden relative group h-44 bg-white/[0.02]">
         <img src="${p.img}" alt="${p.title}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
       </div>
-      <div class="p-6 flex flex-col justify-between flex-1">
+      <div class="p-5 flex flex-col justify-between flex-1">
         <div>
           <span class="project-category">${p.category}</span>
           <h3 class="text-xl font-bold font-['Space_Grotesk'] mt-1 text-white">${p.title}</h3>

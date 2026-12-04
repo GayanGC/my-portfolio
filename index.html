@@ -63,7 +63,8 @@
 
   <!-- Hero -->
   <section id="hero" class="relative min-h-screen flex items-center px-6">
-    <div class="relative z-10">
+    <div class="hero-grid relative z-10">
+      <div class="hero-copy">
       <div class="anim-reveal">
         <p class="hero-kicker text-sm tracking-[0.3em] uppercase mb-4 font-medium">ISE Undergraduate · SLIIT</p>
       </div>
@@ -92,8 +93,13 @@
           Download CV
         </a>
       </div>
+      </div>
+      <div class="hero-portrait anim-scale visible">
+        <img src="assets/images/profile 3.jpeg" alt="Gayan Chanuka Wickramarathna" fetchpriority="high" />
+        <span class="portrait-corner" aria-hidden="true"></span>
+      </div>
     </div>
-    <a href="#about" class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce text-gray-500"><svg
+    <a href="#about" class="hero-scroll absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce text-gray-500"><svg
         class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
       </svg></a>
@@ -101,37 +107,21 @@
 
   <!-- About -->
   <section id="about" class="py-24 lg:py-32 px-6">
-    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
-      <div class="anim-slide-right relative">
-        <div class="relative rounded-2xl overflow-hidden aspect-[4/5] max-w-md mx-auto lg:mx-0">
-          <img src="assets/images/profile 3.jpeg" alt="Gayan Chanuka Wickramarathna"
-            class="w-full h-full object-cover" />
-        <div class="about-image-shade absolute inset-0"></div>
-        </div>
-        <div
-          class="absolute -bottom-4 -right-4 lg:right-auto lg:-left-4 w-32 h-32 border-2 border-purple-500/30 rounded-2xl -z-10">
-        </div>
-      </div>
-      <div class="anim-slide-left">
-        <p class="text-purple-400 text-sm tracking-[0.3em] uppercase mb-3 font-medium">About Me</p>
+    <div class="about-content max-w-3xl mx-auto text-center">
+      <div class="anim-reveal">
+        <p class="text-purple-400 text-sm tracking-[0.3em] uppercase mb-3 font-medium">01. About</p>
         <h2 class="text-3xl sm:text-4xl lg:text-5xl font-['Space_Grotesk'] font-bold mb-6">Building with <span>Purpose</span></h2>
-        <p class="text-gray-400 leading-relaxed mb-4">I'm an Information Systems Engineering undergraduate (3rd Year) at
-          SLIIT with a unique blend of technical and management skills. I specialize in bridging the gap between user
-          needs and technical solutions through System Analysis &amp; Design.</p>
-        <p class="text-gray-400 leading-relaxed mb-4">With a strong focus on building efficient, business-oriented
-          applications, I combine full-stack development expertise with Agile methodologies and secure system
-          architecture.</p>
-        <div class="flex flex-wrap gap-3 mb-8 text-sm">
-          <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-gray-300">📍 Colombo, Sri
-            Lanka</span>
-          <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-gray-300">📧
-            gayanchanuka823@gmail.com</span>
-          <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-gray-300">📞 +94 70 112
-            6663</span>
+        <p class="text-gray-400 leading-relaxed mb-4">I'm an Information Systems Engineering undergraduate in my 3rd Year, 2nd Semester at SLIIT, focused on building useful, reliable digital products.</p>
+        <p class="text-gray-400 leading-relaxed mb-4">I previously worked as a Junior Developer &amp; QA Engineering Intern at <strong>Raxwo Pvt Ltd</strong>, building full-stack POS, ERP, inventory, and loyalty modules across Mobixa, Cellivo, Gagana Enterprises, and Max-Mobile.</p>
+        <p class="text-gray-400 leading-relaxed mb-4">I'm an incoming paid intern at <strong>Regional Development Bank (RDB)</strong> in Kelaniya, starting December 2026, and founder of <strong>KINSHIP 27</strong>, a freelance web, mobile, and SaaS development brand.</p>
+        <div class="about-contact flex flex-wrap justify-center gap-3 mb-8 text-sm">
+          <span class="about-pill">Colombo / Anuradhapura, Sri Lanka</span>
+          <a class="about-pill" href="mailto:gayanchanuka823@gmail.com">gayanchanuka823@gmail.com</a>
+          <a class="about-pill" href="tel:+94701126663">+94 70 112 6663</a>
         </div>
-        <div class="grid grid-cols-3 gap-4">
+        <div class="about-stats grid grid-cols-3 gap-4">
           <div class="text-center p-4 rounded-xl bg-white/5 border border-white/5">
-            <p class="text-2xl font-bold">6+
+            <p class="text-2xl font-bold">8+
             </p>
             <p class="text-gray-500 text-xs mt-1">Projects Built</p>
           </div>
@@ -181,6 +171,8 @@
           class="filter-btn px-6 py-2 rounded-full border border-white/10 bg-white/5 text-sm font-medium hover:border-purple-500/50 transition-all">Full-Stack POS</button>
         <button data-filter="saas" aria-pressed="false"
           class="filter-btn px-6 py-2 rounded-full border border-white/10 bg-white/5 text-sm font-medium hover:border-purple-500/50 transition-all">SaaS / AI</button>
+        <button data-filter="nextjs" aria-pressed="false"
+          class="filter-btn px-6 py-2 rounded-full border border-white/10 bg-white/5 text-sm font-medium hover:border-purple-500/50 transition-all">Next.js / SaaS</button>
         <button data-filter="mern" aria-pressed="false"
           class="filter-btn px-6 py-2 rounded-full border border-white/10 bg-white/5 text-sm font-medium hover:border-purple-500/50 transition-all">MERN
           Stack</button>
@@ -195,10 +187,10 @@
       </div>
 
 
-      <div class="grid sm:grid-cols-2 gap-8" id="projects-grid"></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-grid"></div>
 
       <!-- GitHub Contributions -->
-      <div class="mt-20 pt-16 border-t border-white/5 anim-reveal" style="animation-delay: 0.2s;">
+      <div class="contributions-panel max-w-4xl mx-auto mt-12 py-12 border-t border-white/5 anim-reveal" style="animation-delay: 0.2s;">
         <div class="flex flex-col md:flex-row items-center justify-between gap-6 mb-8">
           <div>
             <h3 class="text-xl font-bold font-['Space_Grotesk'] text-white">GitHub Contributions</h3>
@@ -212,8 +204,8 @@
         </div>
         
         <!-- Graph container with horizontal scroll for responsiveness -->
-        <div class="overflow-x-auto w-full bg-white/[0.02] border border-white/5 rounded-2xl p-6 md:p-8 backdrop-blur-sm scrollbar-thin">
-          <div class="min-w-[800px] flex justify-center">
+        <div class="contributions-graph overflow-x-auto w-full bg-white/[0.02] border border-white/5 rounded-2xl p-4 md:p-5 scrollbar-thin">
+          <div class="min-w-[640px] flex justify-center">
             <img src="https://ghchart.rshah.org/GayanGC" alt="Gayan Chanuka's GitHub Contributions Chart" 
               class="w-full h-auto select-none pointer-events-none filter brightness-95 contrast-105" loading="lazy" />
           </div>
